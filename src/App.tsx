@@ -31,6 +31,7 @@ import {
   OCCASIONS,
   PHOTOS,
   PROCESS_STEPS,
+  SERVICES,
   SITE_CONFIG,
   type BenefitIconKey,
 } from './data/siteConfig';
@@ -377,6 +378,53 @@ export default function App() {
                     </p>
                   </div>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SEÇÃO 04b — SERVIÇOS */}
+        <section
+          id="servicos"
+          aria-labelledby="servicos-heading"
+          className="border-t border-[#F5F1E9]/10 bg-[#171717] py-20 sm:py-28"
+        >
+          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+            <Reveal>
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-medium tracking-[0.14em] text-[#EF4444] uppercase">
+                    Modalidades na brasa
+                  </p>
+                  <h2
+                    id="servicos-heading"
+                    className="mt-3 font-serif text-4xl font-semibold leading-[1.08] text-[#F5F1E9] sm:text-5xl"
+                  >
+                    Serviços para compor o seu evento.
+                  </h2>
+                </div>
+                <p className="max-w-sm text-sm leading-relaxed text-[#B8B0A3] sm:text-[15px] lg:text-right">
+                  Formatos combináveis de acordo com o espaço, o público e o estilo da sua
+                  comemoração.
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-8 border-t border-[#F5F1E9]/12 pt-10 sm:grid-cols-2 lg:grid-cols-3">
+              {SERVICES.map((service, idx) => (
+                <Reveal key={service.number} delayMs={idx * 40}>
+                  <article className="flex h-full flex-col gap-2.5 border-b border-[#F5F1E9]/10 pb-6">
+                    <span className="font-serif text-2xl font-semibold text-[#EF4444] tabular-nums">
+                      {service.number}.
+                    </span>
+                    <h3 className="font-serif text-2xl font-semibold leading-snug text-[#F5F1E9]">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[#B8B0A3]">
+                      {service.description}
+                    </p>
+                  </article>
+                </Reveal>
               ))}
             </div>
           </div>

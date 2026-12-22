@@ -12,9 +12,8 @@ export const SITE_CONFIG = {
   profession: 'Churrasqueiro Profissional',
   region: 'João Monlevade e região',
   clientsServed: '1.700+',
-  // Telefone confirmado no uniforme profissional das fotos enviadas: (31) 99142-5340
-  whatsappNumberDigits: '5531991425340',
-  whatsappDisplay: '(31) 99142-5340',
+  whatsappNumberDigits: '5531999674871',
+  whatsappDisplay: '(31) 99967-4871',
   instagramUrl: 'https://www.instagram.com/tuliomartinsbbq/?hl=pt_BR',
   defaultMessage:
     'Olá! Vi seu site e gostaria de solicitar um orçamento para um churrasco.',
@@ -206,6 +205,57 @@ export const OCCASIONS: OccasionItem[] = [
     photo: PHOTOS.eventCollage,
     objectPosition: 'object-top',
     whatsappMessage: 'Olá! Gostaria de um orçamento para churrasco em família.',
+  },
+];
+
+export interface ServiceItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const SERVICES: ServiceItem[] = [
+  {
+    number: '01',
+    title: 'Fogo de chão',
+    description:
+      'Preparo artesanal em estrutura de fogo aberto para assados lentos, visual marcante e sabor defumado.',
+  },
+  {
+    number: '02',
+    title: 'Parrilha',
+    description:
+      'Cortes preparados em grelha sob brasa controlada, valorizando a crosta e a suculência de cada peça.',
+  },
+  {
+    number: '03',
+    title: 'Legumes e vegetais grelhados',
+    description:
+      'Acompanhamentos frescos e coloridos feitos diretamente na brasa para equilibrar o cardápio e agradar a todos.',
+  },
+  {
+    number: '04',
+    title: 'Churrasco tradicional de Espetos',
+    description:
+      'O clássico preparo no espeto, fatiado na hora com agilidade para manter todos os convidados bem servidos.',
+  },
+  {
+    number: '05',
+    title: 'Churrasco tradicional de Grelhas',
+    description:
+      'Variedade de cortes e linguiças feitos na grelha com controle preciso de altura e temperatura.',
+  },
+  {
+    number: '06',
+    title: 'Hambúrgueres',
+    description:
+      'Hambúrgueres preparados na brasa, opção descontraída e muito pedida em festas e confraternizações.',
+  },
+  {
+    number: '07',
+    title: 'Sobremesas na brasa',
+    description:
+      'Finalização doce feita no calor da churrasqueira, como frutas caramelizadas e acompanhamentos especiais.',
   },
 ];
 
