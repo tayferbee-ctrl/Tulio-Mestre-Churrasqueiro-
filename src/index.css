@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-carvao: #171717;
+  --color-carvao-soft: #1d1d1d;
+  --color-grafite: #242424;
+  --color-grafite-light: #2e2e2e;
+  --color-offwhite: #f5f1e9;
+  --color-offwhite-muted: #b8b0a3;
+  --color-vermelho: #b91c1c;
+  --color-vermelho-hover: #dc2626;
+  --color-vermelho-brasa: #ef4444;
+  --color-whatsapp: #1f7a4d;
+  --color-whatsapp-hover: #258e5a;
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-carvao);
+    color: var(--color-offwhite);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-carvao);
+    color: var(--color-offwhite);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermelho-brasa);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle editorial ember texture grain without image assets */
+.editorial-grain {
+  background-image: radial-gradient(rgba(239, 68, 68, 0.055) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Subtle custom horizontal scrollbar for photo carousels */
+.scroll-strip {
+  scrollbar-width: thin;
+  scrollbar-color: #b91c1c #242424;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-strip::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scroll-strip::-webkit-scrollbar-track {
+  background: #242424;
+}
+
+.scroll-strip::-webkit-scrollbar-thumb {
+  background-color: #b91c1c;
+  border-radius: 9999px;
+}
+
+.scroll-strip::-webkit-scrollbar-thumb:hover {
+  background-color: #dc2626;
+}
+
+/* Smooth fade-in-up for scroll reveals (compositor-only transform & opacity) */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
